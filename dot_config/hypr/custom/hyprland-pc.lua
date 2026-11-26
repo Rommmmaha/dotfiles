@@ -8,15 +8,15 @@ hl.monitor({
   position = "0x0",
   bitdepth = 8,
   scale = 1,
-  vrr = 1
+  vrr = 1,
 })
 hl.config({
   input = {
-    sensitivity = -0.5
+    sensitivity = -0.5,
   },
   misc = {
-    vrr = 1
-  }
+    vrr = 1,
+  },
 })
 -- =======================================================================================
 -- Autostart

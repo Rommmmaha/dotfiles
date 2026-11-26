@@ -6,7 +6,7 @@ hl.monitor({
   mode = "1920x1080@60",
   position = "0x0",
   bitdepth = 8,
-  scale = 1
+  scale = 1,
 })
 -- =======================================================================================
 -- Self-locking mechanism

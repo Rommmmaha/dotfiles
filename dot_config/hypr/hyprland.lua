@@ -6,25 +6,25 @@ local RUN = "systemd-run --user --scope --slice=app.slice -- "
 -- =======================================================================================
 hl.config({
   animations = {
-    enabled = true
+    enabled = true,
   },
   binds = {
     hide_special_on_workspace_change = true,
-    scroll_event_delay = 0
+    scroll_event_delay = 0,
   },
   decoration = {
     blur = {
       passes = 3,
-      size = 2
+      size = 2,
     },
     shadow = {
       color = "#ffffff33",
-      range = 3
-    }
+      range = 3,
+    },
   },
   ecosystem = {
     no_donation_nag = true,
-    no_update_news = true
+    no_update_news = true,
   },
   general = {
     allow_tearing = true,
@@ -36,8 +36,8 @@ hl.config({
     snap = {
       enabled = true,
       monitor_gap = 25,
-      window_gap = 25
-    }
+      window_gap = 25,
+    },
   },
   group = {
     groupbar = {
@@ -54,14 +54,14 @@ hl.config({
         active = "#000000ff",
         inactive = "#000000ff",
         locked_active = "#000000ff",
-        locked_inactive = "#000000ff"
-      }
-    }
+        locked_inactive = "#000000ff",
+      },
+    },
   },
   input = {
     kb_layout = "us, ua",
     kb_options = "grp:caps_toggle,fkeys:basic_13-24",
-    numlock_by_default = true
+    numlock_by_default = true,
   },
   misc = {
     background_color = "#000000",
@@ -69,19 +69,19 @@ hl.config({
     disable_splash_rendering = true,
     initial_workspace_tracking = 0,
     middle_click_paste = false,
-    render_unfocused_fps = 30
+    render_unfocused_fps = 30,
   },
   render = {
     cm_enabled = false,
     direct_scanout = 1,
-    new_render_scheduling = true
+    new_render_scheduling = true,
   },
   xwayland = {
-    force_zero_scaling = true
+    force_zero_scaling = true,
   },
   opengl = {
-    nvidia_anti_flicker = false
-  }
+    nvidia_anti_flicker = false,
+  },
 })
 -- =======================================================================================
 -- ANIMATION CURVES
@@ -136,11 +136,10 @@ hl.bind("SUPER + Backspace", function()
 end)
 
 -- Screenshot
-SCREENSHOT =
-[[flameshot gui && file="$(ls -td ~/Pictures/Screenshots/*.png 2>/dev/null | head -n 1)" && [ -n "$file" ] && wl-copy < "$file"]]
+SCREENSHOT = [[flameshot gui && file="$(ls -td ~/Pictures/Screenshots/*.png 2>/dev/null | head -n 1)" && [ -n "$file" ] && wl-copy < "$file"]]
 hl.bind("Print", hl.dsp.exec_cmd(SCREENSHOT), { ignore_mods = true })
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(SCREENSHOT))
-hl.bind("SUPER + P", hl.dsp.exec_cmd("file=\"$(ls -td ~/Pictures/Screenshots/* 2>/dev/null | head -n 1)\"; [ -n \"$file\" ] && xdg-open \"$file\"", { float = true }))
+hl.bind("SUPER + P", hl.dsp.exec_cmd('file="$(ls -td ~/Pictures/Screenshots/* 2>/dev/null | head -n 1)"; [ -n "$file" ] && xdg-open "$file"', { float = true }))
 
 -- Rofi
 hl.bind("SUPER + S", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
@@ -156,7 +155,9 @@ hl.bind("SUPER + L", hl.dsp.exec_cmd(RUN .. "hyprlock"))
 -- Window management
 hl.bind("SUPER + W", function()
   local w = hl.get_active_window()
-  if not w or w.class == "gamescope" then return end
+  if not w or w.class == "gamescope" then
+    return
+  end
   hl.dispatch(hl.dsp.window.close({ window = w }))
 end)
 hl.bind("SUPER + F4", hl.dsp.window.kill())
@@ -222,7 +223,7 @@ hl.window_rule({
   name = "pwvucontrol",
   match = { class = [[com\.saivert\.pwvucontrol]] },
   float = true,
-  center = true
+  center = true,
 })
 
 hl.window_rule({
@@ -232,7 +233,7 @@ hl.window_rule({
   size = "{1920, 1080}",
   move = "{0, 0}",
   pin = true,
-  stay_focused = true
+  stay_focused = true,
 })
 
 hl.window_rule({ match = { class = "steam" }, suppress_event = "maximize fullscreen" })
@@ -244,7 +245,7 @@ hl.window_rule({
   opaque = true,
   force_rgbx = true,
   render_unfocused = true,
-  immediate = true
+  immediate = true,
 })
 -- =======================================================================================
 -- Layer Rules
@@ -252,13 +253,12 @@ hl.window_rule({
 hl.layer_rule({
   match = { namespace = "rofi|r-(clock|notifications)|r_multitool-(pill|vol)" },
   blur = true,
-  ignore_alpha = 0
+  ignore_alpha = 0,
 })
 -- =======================================================================================
 -- Device Specific Rules
 -- =======================================================================================
-for f in io.popen('ls "' .. configPath .. '/custom/hyprland-"*.lua 2>/dev/null'):lines()
-do
+for f in io.popen('ls "' .. configPath .. '/custom/hyprland-"*.lua 2>/dev/null'):lines() do
   require("custom." .. f:match("hyprland%-[^%.]+"))
 end
 -- =======================================================================================
@@ -266,12 +266,16 @@ end
 -- =======================================================================================
 if hl.plugin then
   if hl.plugin.hyprstretch then
-    hl.bind("SUPER + R", function() hl.plugin.hyprstretch.toggle() end)
+    hl.bind("SUPER + R", function()
+      hl.plugin.hyprstretch.toggle()
+    end)
     hl.plugin.hyprstretch.app({ class = "cs2" })
     hl.plugin.hyprstretch.app({ class = "dota2" })
     hl.plugin.hyprstretch.app({ class = ".*\\.exe" })
   end
   if hl.plugin.hyprkbptr then
-    hl.bind("SUPER + Escape", function() hl.plugin.hyprkbptr.toggle() end)
+    hl.bind("SUPER + Escape", function()
+      hl.plugin.hyprkbptr.toggle()
+    end)
   end
 end
