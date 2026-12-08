@@ -1,6 +1,5 @@
 [misc]
-  disable = ["containers"]
+  disable = ["containers", "self_update"]
   last = ["chezmoi"]
-  no_self_update = true
   notify_end = "never"
   pre_sudo = true
