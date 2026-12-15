@@ -21,6 +21,13 @@ hl.config({
       color = "#ffffff33",
       range = 3,
     },
+    wobble = {
+      damping = 18,
+      enabled = true,
+      mass = 1,
+      mesh = 2,
+      stiffness = 400,
+    },
   },
   ecosystem = {
     no_donation_nag = true,
