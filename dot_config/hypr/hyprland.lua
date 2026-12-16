@@ -139,7 +139,11 @@ hl.bind("SUPER + N", hl.dsp.exec_cmd("qs ipc call notifications toggleHistory"))
 hl.bind("SHIFT + Escape", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 
 hl.bind("SUPER + Backspace", function()
-  hl.config({ animations = { enabled = not hl.get_config("animations.enabled") } })
+  local enabled = not hl.get_config("animations.enabled")
+  hl.config({
+    animations = { enabled = enabled },
+    decoration = { wobble = { enabled = enabled } },
+  })
 end)
 
 -- Screenshot
