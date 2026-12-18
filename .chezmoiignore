@@ -17,3 +17,6 @@ packages.txt
 {{- if or (not .isAuthor) (ne .deviceType "laptop") }}
 .config/hypr/custom/hyprland-laptop.lua
 {{- end }}
+
+.chezmoiscripts/__pycache__
+.chezmoiscripts/__pycache__/**
