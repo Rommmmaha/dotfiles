@@ -6,7 +6,13 @@ import sys
 from pathlib import Path
 
 ROOT_DIR = Path.home() / ".local/share/Steam/steamui/css"
-HIDE_CLASS = "_17uEBe5Ri8TMsnfELvs8-N"
+HIDE_REPLACEMENTS = (
+    ("}.txLryFC2Jig-{box-sizing:border-box", "}.txLryFC2Jig-{display:none"),
+    (
+        "._4YWFTMJvaL0-{cursor:pointer;flex:0 0 99px;position:relative",
+        "._4YWFTMJvaL0-{display:none",
+    ),
+)
 HIDE_ELEMENT = True
 NORMALIZE_COLORS_TO_HEX = True
 RECOLOR_MAP = {
@@ -42,8 +48,6 @@ RECOLOR_MAP = {
     "#434953": "#000000",
     "#4a515c": "#111111",
 }
-HIDE_OLD = f"}}.{HIDE_CLASS}{{box-sizing:border-box"
-HIDE_NEW = f"}}.{HIDE_CLASS}{{display:none"
 COLOR_TOKEN_RE = re.compile(
     r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b"
     r"|\b(?:rgba?|hsla?)\([^()]*\)",
@@ -131,16 +135,19 @@ def build_color_map():
 
 def process_file(root_path: Path, color_map: dict):
     source_bytes = root_path.read_bytes()
-    if source_bytes.endswith(b" "):
-        return  # already patched, padding marker at end of file
+    already_patched = source_bytes.endswith(b" ")
     source_size = len(source_bytes)
     css = source_bytes.decode("utf-8", errors="ignore")
     hidden = False
-    if HIDE_ELEMENT and HIDE_OLD in css:
-        css = css.replace(HIDE_OLD, HIDE_NEW, 1)
-        hidden = True
+    if HIDE_ELEMENT:
+        for old, new in HIDE_REPLACEMENTS:
+            if old in css:
+                css = css.replace(old, new, 1)
+                hidden = True
+    if already_patched and not hidden:
+        return  # already patched, padding marker at end of file
     colors_modified = 0
-    if NORMALIZE_COLORS_TO_HEX or color_map:
+    if not already_patched and (NORMALIZE_COLORS_TO_HEX or color_map):
         css, colors_modified = COLOR_TOKEN_RE.subn(make_color_replacer(color_map, NORMALIZE_COLORS_TO_HEX), css)
     patched_bytes = css.encode("utf-8")
     if len(patched_bytes) > source_size:
