@@ -20,3 +20,7 @@ packages.txt
 
 .chezmoiscripts/__pycache__
 .chezmoiscripts/__pycache__/**
+
+{{- if or (not (lookPath "ksecretd")) (stat "/usr/share/dbus-1/services/org.freedesktop.secrets.service") }}
+.local/share/dbus-1/services/org.freedesktop.secrets.service
+{{- end }}
