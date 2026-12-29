@@ -3,3 +3,4 @@
   last = ["chezmoi"]
   notify_end = "never"
   pre_sudo = true
+  sudo_loop = true
