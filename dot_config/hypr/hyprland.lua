@@ -119,6 +119,7 @@ hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 1.4, bezier = 
 -- =======================================================================================
 hl.on("hyprland.start", function()
   hl.exec_cmd("hyprpm reload")
+  hl.exec_cmd("systemctl --user restart xdg-desktop-portal")
   hl.exec_cmd(RUN .. "kdeconnectd")
   hl.exec_cmd(RUN .. "wl-clip-persist --clipboard regular")
   hl.exec_cmd(RUN .. "wl-paste --type text --watch cliphist store")
